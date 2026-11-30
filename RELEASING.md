@@ -74,12 +74,31 @@ console.log('index ok')
 社区市场只收录 curated 列表里的插件；列表在 `awesome-dsh-plugin/awesome-dsh-plugin` 的 `data/plugins/`，一个插件一个 YAML。已准备好的文件在 [`market/ximi-chen__dsh-supersede.yml`](market/ximi-chen__dsh-supersede.yml)。
 
 1. Fork `awesome-dsh-plugin/awesome-dsh-plugin`。
-2. 新建 `data/plugins/ximi-chen__dsh-supersede.yml`，内容复制 `market/ximi-chen__dsh-supersede.yml` 的全部内容（不要加注释、不要加别的文件）。
-3. 提交、推送、开 PR。PR 标题可用 `Add dsh-supersede`，正文从 [`market/PR_BODY.md`](market/PR_BODY.md) 复制，补上仓库创建时间和 `dsh-plugin` topic 两项勾选。
+2. 新建 `data/plugins/ximi-chen__dsh-supersede.yml`，内容复制 `market/ximi-chen__dsh-supersede.yml` 的全部内容。一个文件就是全部投稿：不加注释、不加别的文件、不动两个生成的 README。
+3. 提交、推送、开 PR。标题用 `Add dsh-supersede`，正文复制 [`market/PR_BODY.md`](market/PR_BODY.md)——创建时间（`2026-11-26T03:47:12Z`）与 `dsh-plugin` topic 两项已经填好，不需要再改。
 4. CI 会检查：仓库存在且未归档、`package.json` 声明 `dsh.bundle`、仓库创建满 **1 天**、YAML 文件名/URL/category/description 合法、README 生成一致。
 5. 合并后列表、站点和 dshmarket 会自动收录（通常一天内）。
 
-**首次投稿的唯一时间门槛**：GitHub 仓库创建必须满 1 天。仓库刚建好时 CI 会红叉，过期后会自动重跑，不需要推空提交。
+**当前状态**：已收录。PR [#19958](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/19958) 用 `market/ximi-chen__dsh-supersede.yml` 原样提交（一个文件 +7/-0），两项检查全绿（`PR check` 全过；`Submission gate`：**Entries look good**），维护者 `fkysly` 于 2026-12-01 00:31（北京时间）squash 合并，条目一字未改。
+
+合并后自动生效的东西：
+
+- 列表行：`README.md` / `README.zh.md` 已由 `sync-readme` 重新生成。
+- 站点详情页：<https://awesome-dsh-plugin.com/p/ximi-chen/dsh-supersede/>（中文 <https://awesome-dsh-plugin.com/zh/p/ximi-chen/dsh-supersede/>）。
+- 目录数据里的安装命令：`dsh plugin --profile web add github:ximi-chen/dsh-supersede`。
+- dshmarket 读取同一份目录数据，随它下次同步出现；没有 npm 包时条目 `version` 为空，只影响下载量展示。
+
+以后改条目（换分类、改描述）仍然只推 `data/plugins/ximi-chen__dsh-supersede.yml` 一个文件、rebase 到最新 `main`，不要手工改 README。
+
+**时间门槛**：仓库创建于 `2026-11-26T03:47:12Z`，要到 `2026-11-27T11:47:12+08:00` 才满 1 天。早于这个时间提 PR 会拿到年龄红叉——那条检查会自己重跑，不需要推空提交，也不用重开 PR。
+
+**投稿口径**（与 contributing.md 一致）：
+
+- 条目只认 `url` `name` `category` `description` `icon` `tarball` 这些键。多写任何键（尤其 `npm:`）都会被校验拒绝；npm 映射从 registry 自动采集。
+- `name` 写 `owner/repo`（它是链接文字）；`description.en` 必填、单行、以句号结尾；描述里含 `: ` 时必须加引号——本条目已经加了。
+- 一个 PR 最多 3 条；只改自己那一条，不重新格式化别人的条目。
+- 描述会被当作对插件的声明，评审会拿代码核对：写到的命令、API、计数都要真的存在。
+- 被要求修改时维护者会打 `held: author`：把修复推到同一分支，再留下**一条**评论说明改了什么。标签只在重新评审后消失，反复推送或追问不会加速。
 
 ## 5. 可选：发布到 npm
 
