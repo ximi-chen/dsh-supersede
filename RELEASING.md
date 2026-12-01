@@ -100,15 +100,18 @@ console.log('index ok')
 - 描述会被当作对插件的声明，评审会拿代码核对：写到的命令、API、计数都要真的存在。
 - 被要求修改时维护者会打 `held: author`：把修复推到同一分支，再留下**一条**评论说明改了什么。标签只在重新评审后消失，反复推送或追问不会加速。
 
-## 5. 可选：发布到 npm
+## 5. 发布到 npm
 
-社区列表**不要求** npm；条目照常从 GitHub 安装。发布 npm 只影响下载量展示和 Discover 目录的自动收录：
+社区列表**不要求** npm；条目照常从 GitHub 安装。发布 npm 影响两件事：市场显示下载量，以及官方 Discover 索引——format 1 只收「npm 包 + 精确版本 + 发布时间」的条目，纯 GitHub 条目进不去。
 
 ```sh
 npm publish --access public
 ```
 
-发布后确认 `https://registry.npmjs.org/dsh-supersede` 的 `dist-tags.latest` 等于版本号，且 `dist.tarball` 能下载；镜像可能滞后，必要时 `curl -X PUT https://registry.npmmirror.com/dsh-supersede/sync` 等几分钟。`package.json` 的 `repository` 已指回本仓库，列表会自动建立 npm 映射。
+- 首次发布 `0.1.0` 已完成（2026-12-01）。但新包第一次 publish 常只留下 `0.0.0-stage` 占位，`dist-tags.latest` 指向它；过一两分钟真正的版本会挂上，这里是 02:05Z 挂上 `0.1.0`。
+- 账号开了 2FA 时，普通 `npm login` 的 token 可能直接被 `E403 ... Two-factor authentication or granular access token with bypass 2fa enabled is required` 拒掉；要么给 `npm publish --otp=<6 位码>`，要么换一个勾了 **Bypass 2FA** 的 granular token 写进 `~/.npmrc`。
+- 发布后核对 `https://registry.npmjs.org/dsh-supersede` 的 `dist-tags.latest` 等于版本号、`dist.tarball` 能下载且 shasum 与 `npm pack --dry-run` 一致；npmmirror 一般自动同步，滞后时 `curl -X PUT https://registry.npmmirror.com/dsh-supersede/sync`。
+- `package.json` 的 `repository` 指回本仓库，列表会自动建立 npm 映射；`dsh-plugin-catalog` 的夜间构建随后会把条目从「纯 GitHub」升级为带版本的 npm 安装。
 
 ## 6. 每次发版后的检查清单
 
