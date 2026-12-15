@@ -38,15 +38,15 @@
       },
       "versions": [
         {
-          "version": "0.1.0",
-          "publishTimestamp": 1795664587,
+          "version": "0.1.1",
+          "publishTimestamp": 1797296477,
           "source": {
             "type": "git",
             "url": "https://github.com/ximi-chen/dsh-supersede",
-            "commit": "74392f67cd9eba38348a7a0f4d4484e45544b443"
+            "commit": "40740c3de4b953549c4811b96b2542053ad67cb1"
           },
           "engines": {
-            "dsh": ">=0.2.2-rc.5 <0.3.0-0"
+            "dsh": ">=0.2.2-rc.5 <0.4.0-0"
           }
         }
       ]
