@@ -1,6 +1,6 @@
 {
   "name": "dsh-supersede",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Per-session Supersede switch for the DeepSeek Harness composer: a message sent while a turn runs cancels that turn and opens the next one with it; idle sends stay normal.",
   "license": "MIT",
   "author": "ximi-chen",
@@ -22,7 +22,7 @@
     "queue"
   ],
   "engines": {
-    "dsh": ">=0.2.2-rc.5 <0.3.0-0"
+    "dsh": ">=0.2.2-rc.5 <0.4.0-0"
   },
   "scripts": {
     "test": "node --test client.core.test.js",

@@ -5,7 +5,7 @@
   <p>
     <a href="https://github.com/ximi-chen/dsh-supersede"><img alt="GitHub" src="https://img.shields.io/badge/GitHub-ximi--chen%2Fdsh--supersede-24292f?logo=github"></a>
     <img alt="license" src="https://img.shields.io/badge/license-MIT-3b82f6">
-    <img alt="DSH" src="https://img.shields.io/badge/DSH-%E2%89%A50.2.2--rc.5%20%3C0.3.0-5b6cff">
+    <img alt="DSH" src="https://img.shields.io/badge/DSH-%E2%89%A50.2.2--rc.5%20%3C0.4.0-5b6cff">
     <img alt="tests" src="https://img.shields.io/badge/tests-29%20passing-16a34a">
     <img alt="runtime dependencies" src="https://img.shields.io/badge/runtime%20deps-0-6b7280">
   </p>
@@ -74,7 +74,7 @@ dsh plugin add "github:ximi-chen/dsh-supersede"
 
 ## 前置条件
 
-- **DSH Web 端**，版本 `>=0.2.2-rc.5 <0.3.0-0`。
+- **DSH Web 端**，版本 `>=0.2.2-rc.5 <0.4.0-0`。
 - **忙碌回车必须为「排队」**。设为「插话」时消息会并入正在运行的轮次，没有可接替的队列行，开关禁用并提示原因。
 
 ## 已知限制
@@ -144,7 +144,7 @@ dsh plugin add "github:ximi-chen/dsh-supersede"
 
 Add `--profile <name>` for a named profile; pin a release with the commit's `git+https` spec. From a local checkout, use **Plugins → Add plugin** or `plugin_manager` `install_bundle`.
 
-**Requirements.** DSH web, `>=0.2.2-rc.5 <0.3.0-0`, with **Busy Enter** set to *queue*. With *steer* the switch is disabled.
+**Requirements.** DSH web, `>=0.2.2-rc.5 <0.4.0-0`, with **Busy Enter** set to *queue*. With *steer* the switch is disabled.
 
 **Limits.**
 
