@@ -46,7 +46,7 @@ git push -u origin main --follow-tags
 git push origin main --follow-tags
 ```
 
-在仓库 **Settings → General → Topics** 添加 `dsh-plugin`（社区列表的硬性要求之一）。在 **Releases** 里用 `v0.1.0` 标签建一个 Release（可选；没有预构建 tarball 时，源码安装仍然可用）。
+在仓库 **Settings → General → Topics** 添加 `dsh-plugin`（社区列表的硬性要求之一）。从 `v0.1.2` 起，推 `v*` tag 后 `Publish Package` 会在 npm 发布成功后自动用该 tag 创建 GitHub Release（见第 5 节）；`v0.1.0` 和 `v0.1.1` 的 Release 是手工建的。
 
 ## 3. 官方 Discover（自托管索引）
 
@@ -100,16 +100,23 @@ console.log('index ok')
 - 描述会被当作对插件的声明，评审会拿代码核对：写到的命令、API、计数都要真的存在。
 - 被要求修改时维护者会打 `held: author`：把修复推到同一分支，再留下**一条**评论说明改了什么。标签只在重新评审后消失，反复推送或追问不会加速。
 
-## 5. 发布到 npm
+## 5. 发布到 npm 与 GitHub Release
 
 社区列表**不要求** npm；条目照常从 GitHub 安装。发布 npm 影响两件事：市场显示下载量，以及官方 Discover 索引——format 1 只收「npm 包 + 精确版本 + 发布时间」的条目，纯 GitHub 条目进不去。
+
+正常发版由 tag 推动：推 `v*` tag 后，[`.github/workflows/publish.yml`](.github/workflows/publish.yml) 依次执行 `npm test`、`npm publish --access public`，成功后用仓库自带的 `GITHUB_TOKEN` 创建一个同名 GitHub Release，正文由 `gh release create --generate-notes` 自动生成。npm 认证走 Trusted Publishing（OIDC），所以 workflow 要 `id-token: write`；创建 Release 要 `contents: write`，仓库里不存 npm token。`workflow_dispatch` 只发布 npm，不创建 Release。
+
+- tag 必须指向包含当前 workflow 的提交。`v0.1.1` 的 tag（`40740c3`）早于 `publish.yml` 首次加入的 `3fe76c9`，所以当时推 tag 没有触发发布；`0.1.1` 的 npm 包是用 `workflow_dispatch` 在 `main` 上手工跑的。0.1.1 的 GitHub Release 则是补建的。
+- 如果同名 Release 已存在，自动步骤保留原正文、不覆盖。自动创建失败时，可以到 GitHub Releases 页面为这个 tag 手工补建 Release；npm 同一版本不能重复 publish。
+
+手工兜底命令（在已登录的机器上）：
 
 ```sh
 npm publish --access public
 ```
 
 - 首次发布 `0.1.0` 已完成（2026-12-01）。但新包第一次 publish 常只留下 `0.0.0-stage` 占位，`dist-tags.latest` 指向它；过一两分钟真正的版本会挂上，这里是 02:05Z 挂上 `0.1.0`。
-- 账号开了 2FA 时，普通 `npm login` 的 token 可能直接被 `E403 ... Two-factor authentication or granular access token with bypass 2fa enabled is required` 拒掉；要么给 `npm publish --otp=<6 位码>`，要么换一个勾了 **Bypass 2FA** 的 granular token 写进 `~/.npmrc`。
+- 手工 publish 且账号开了 2FA 时，普通 `npm login` 的 token 可能直接被 `E403 ... Two-factor authentication or granular access token with bypass 2fa enabled is required` 拒掉；要么给 `npm publish --otp=<6 位码>`，要么换一个勾了 **Bypass 2FA** 的 granular token 写进 `~/.npmrc`。
 - 发布后核对 `https://registry.npmjs.org/dsh-supersede` 的 `dist-tags.latest` 等于版本号、`dist.tarball` 能下载且 shasum 与 `npm pack --dry-run` 一致；npmmirror 一般自动同步，滞后时 `curl -X PUT https://registry.npmmirror.com/dsh-supersede/sync`。
 - `package.json` 的 `repository` 指回本仓库，列表会自动建立 npm 映射；`dsh-plugin-catalog` 的夜间构建随后会把条目从「纯 GitHub」升级为带版本的 npm 安装。
 
@@ -118,6 +125,7 @@ npm publish --access public
 - [ ] `npm test` 通过
 - [ ] `package.json` 版本与 tag 一致
 - [ ] `plugin-index.json` 的 `version` / `commit` / `publishTimestamp` 指向本次 release commit
+- [ ] `Publish Package` 运行成功，GitHub Releases 里出现同名 Release（正文由 `--generate-notes` 生成）
 - [ ] raw 索引 URL 直接 200，无重定向
 - [ ] GitHub topic `dsh-plugin` 存在
 - [ ] 社区条目 YAML 只改自己的文件
